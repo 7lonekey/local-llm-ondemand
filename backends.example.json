@@ -1,0 +1,25 @@
+{
+  "backends": [
+    {
+      "model_id": "example-local-model",
+      "aliases": ["local"],
+      "upstream_model": "model.gguf",
+      "display_name": "Example Local Model (llama-server)",
+      "provider": "llama.cpp",
+      "base_url": "http://127.0.0.1:8081/v1",
+      "command": [
+        "llama-server",
+        "-m",
+        "/path/to/model.gguf",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "8081",
+        "--ctx-size",
+        "65536"
+      ],
+      "max_context": 65536,
+      "startup_timeout_sec": 180
+    }
+  ]
+}
